@@ -43,6 +43,19 @@
       <p class="sub" data-i18n="hero.sub">Orbit 正在内测。留下邮箱，发布当天第一时间通知你，并为你锁定早鸟价。</p>
 
       <form class="waitlist" id="waitlistForm" novalidate>
+        <div class="field field-select">
+          <label class="sr-only" for="model" data-i18n="form.modelLabel">预定型号</label>
+          <select id="model" name="model" required>
+            <option value="" disabled selected data-i18n="form.modelPlaceholder">请选择预定型号</option>
+            <option value="CR450AF-J">CR450AF-J</option>
+            <option value="CR450AF-J (S)">CR450AF-J (S)</option>
+            <option value="CR450AF (S)">CR450AF (S)</option>
+            <option value="1:160">1:160</option>
+          </select>
+          <svg class="select-arrow" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
         <div class="field">
           <label class="sr-only" for="email" data-i18n="form.label">邮箱地址</label>
           <input id="email" name="email" type="email" inputmode="email" autocomplete="email"

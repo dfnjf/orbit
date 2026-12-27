@@ -119,12 +119,12 @@
     };
   }
 
-  // 写入一行邮箱。返回 'ok' | 'duplicate'；其他情况抛错。
-  function submitEmail(email) {
+  // 写入一行预订（邮箱 + 型号）。返回 'ok' | 'duplicate'；其他情况抛错。
+  function submitEmail(email, model) {
     return fetch(api('/rest/v1/waitlist'), {
       method: 'POST',
       headers: Object.assign(headers(), { Prefer: 'return=minimal' }),
-      body: JSON.stringify({ email: email, locale: lang, source: 'landing' })
+      body: JSON.stringify({ email: email, locale: lang, source: 'landing', model: model })
     }).then(function (res) {
       if (res.status === 409) return 'duplicate'; // 邮箱唯一约束冲突
       if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -164,6 +164,7 @@
 
     var form = e.currentTarget;
     var input = $('#email');
+    var modelSel = $('#model');
     var btn = $('#submitBtn');
     var hp = $('#company');
     var label = $('.btn-label', btn);
@@ -171,6 +172,13 @@
     // 蜜罐：隐藏字段被填了说明是机器人，假装成功但不发请求
     if (hp && hp.value.trim() !== '') {
       setMessage('form.success', 'ok');
+      return;
+    }
+
+    var model = modelSel ? modelSel.value : '';
+    if (!model) {
+      setMessage('form.modelRequired', 'err');
+      if (modelSel) modelSel.focus();
       return;
     }
 
@@ -190,7 +198,7 @@
     if (label) label.textContent = t('form.buttonLoading');
     setMessage(null);
 
-    submitEmail(email).then(function (result) {
+    submitEmail(email, model).then(function (result) {
       if (result === 'ok') {
         setMessage('form.success', 'ok');
         form.reset();

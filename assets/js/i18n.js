@@ -14,6 +14,9 @@ window.SITE_I18N = {
     'hero.title2': '收进同一个工作台',
     'hero.sub': 'Orbit 正在内测。留下邮箱，发布当天第一时间通知你，并为你锁定早鸟价。',
 
+    'form.modelLabel': '预定型号',
+    'form.modelPlaceholder': '请选择预定型号',
+    'form.modelRequired': '请先选择预定型号。',
     'form.label': '邮箱地址',
     'form.placeholder': 'you@example.com',
     'form.button': '立即预订',
@@ -75,6 +78,9 @@ window.SITE_I18N = {
     'hero.title2': 'One calm workspace.',
     'hero.sub': 'Orbit is in private beta. Leave your email and be the first to know on launch day — early-bird pricing included.',
 
+    'form.modelLabel': 'Model',
+    'form.modelPlaceholder': 'Select a model',
+    'form.modelRequired': 'Please select a model first.',
     'form.label': 'Email address',
     'form.placeholder': 'you@example.com',
     'form.button': 'Join the waitlist',

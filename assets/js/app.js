@@ -82,9 +82,10 @@
     return '¥' + Number(amount.toFixed(2)).toString();
   }
 
-  // 在型号选项后标出预订价（随当前语言切换币种）
+  // 在型号选项后标出预订价（跳过占位项，随当前语言切换币种）
   function renderModelOptions() {
     $$('#model option[value]').forEach(function (opt) {
+      if (!opt.value) return;
       opt.textContent = opt.value + ' · ' + formatPrice(modelOriginalPrice(opt.value) * PREORDER_RATE);
     });
   }

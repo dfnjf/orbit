@@ -4,7 +4,7 @@
 
 > 现在的产品名 "Orbit" 和所有文案都是占位内容，改成你的产品只需要编辑 `assets/js/i18n.js`（见文末「改成你的产品」）。
 >
-> **当前状态**：本仓库已接好 Supabase（`assets/js/config.js` 已填好项目地址、Publishable key 和仓库链接），代码已推送到 `https://github.com/dfnjf/orbit`。只需在仓库 **Settings → Pages** 选择 `main` / `(root)` 开启，即可通过 `https://dfnjf.github.io/orbit/` 访问；下面第 1～3 步是给重新搭建或换项目时参考的完整流程。
+> **当前状态**：本仓库已接好 Supabase（`assets/js/config.js` 已填好项目地址、Publishable key 和仓库链接），代码已推送到 `https://github.com/dfnjf/orbit`，GitHub Pages 已开启（`main` / `(root)`），并绑定了自定义域名 **https://5h.ccwu.cc/**（仓库根目录 `CNAME`，已开启 Enforce HTTPS；`https://dfnjf.github.io/orbit/` 会自动 301 跳转到该域名）。下面第 1～3 步是给重新搭建或换项目时参考的完整流程。
 
 ---
 
@@ -33,6 +33,7 @@ Supabase 数据库  public.waitlist        ← 只有登录控制台的你能看
 ```
 .
 ├── index.html              # 页面（结构 + 中英文案占位）
+├── CNAME                   # 自定义域名 5h.ccwu.cc（由 GitHub Pages 写入）
 ├── assets/
 │   ├── css/style.css       # 极简科技风样式，主题色集中在 :root 的 --accent
 │   └── js/
@@ -145,6 +146,6 @@ order by created_at desc;
 
 - **每次有人预订就邮件/群消息通知你**：Supabase 控制台 → **Database → Webhooks**，给 `waitlist` 表的 `INSERT` 事件建一个 webhook，指向你的通知服务（飞书/钉钉/企业微信机器人中转、或 Resend 等邮件服务的入站地址）。不配也能用，只是要自己去控制台看。
 - **防刷**：目前已内置隐藏蜜罐字段、邮箱格式校验、唯一约束。如果被恶意刷量，再在表单前加 Cloudflare Turnstile 人机验证（需要配合 Supabase Edge Function 校验 token）。
-- **自定义域名**：GitHub 仓库 Settings → Pages → Custom domain，按提示在域名商处加 CNAME 记录。
+- **自定义域名**：本仓库已绑定 `5h.ccwu.cc`（Settings → Pages → Custom domain 填域名，仓库根目录生成 `CNAME`；在 DNSHE 控制台把 `5h.ccwu.cc` CNAME 到 `dfnjf.github.io`，DNS 校验通过后勾选 Enforce HTTPS）。以后换域名同理，并同步修改 `index.html` 里的 `canonical` 与 `og:url`。
 - **国内访问**：GitHub Pages 在境内访问不稳定。如果主要面向国内用户，可以把同一份静态文件同步部署到 Cloudflare Pages 或腾讯云静态网站托管，收集后端仍然是 Supabase，不用改代码。
 - **免费额度**：Supabase 免费档的数据库容量、休眠策略等以官网当期说明为准；收集邮箱这种量级通常绰绰有余。

@@ -54,6 +54,7 @@
 
     try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* ignore */ }
 
+    renderModelOptions();
     renderMessage();
     renderCount();
     renderPrice();
@@ -64,6 +65,8 @@
   var J_SURCHARGE = 500;
   var S_SURCHARGE = 200;
   var PREORDER_RATE = 0.75;
+  var USD_RATE = 6.7;      // 1 美元 ≈ 6.7 元人民币（2026-12-27 中间价，可按需调整）
+  var USD_EXTRA = 10;      // 切到英文时，美元价格额外加 10 美元
 
   function modelOriginalPrice(model) {
     return BASE_PRICE
@@ -72,10 +75,14 @@
   }
 
   function formatPrice(amount) {
+    if (lang === 'en') {
+      var usd = Math.round((amount / USD_RATE + USD_EXTRA) * 100) / 100;
+      return '$' + usd.toFixed(2);
+    }
     return '¥' + Number(amount.toFixed(2)).toString();
   }
 
-  // 在型号选项后标出预订价（中英文通用，只显示数字）
+  // 在型号选项后标出预订价（随当前语言切换币种）
   function renderModelOptions() {
     $$('#model option[value]').forEach(function (opt) {
       opt.textContent = opt.value + ' · ' + formatPrice(modelOriginalPrice(opt.value) * PREORDER_RATE);
@@ -265,8 +272,6 @@
     if (cfg.githubUrl) {
       $$('#githubLink, #githubLink2').forEach(function (a) { a.href = cfg.githubUrl; });
     }
-
-    renderModelOptions();
 
     applyLang(lang);
 

@@ -22,7 +22,7 @@ create table if not exists public.waitlist (
     check (model is null or model in ('CR450AF-J', 'CR450AF-J (S)', 'CR450AF (S)', 'CR450AF'))
 );
 
--- 表已存在时（早于本次新增“预定型号”字段）补列、补约束
+-- 表已存在时（早于本次新增“预订型号”字段）补列、补约束
 alter table public.waitlist add column if not exists model text;
 alter table public.waitlist drop constraint if exists waitlist_model_valid;
 alter table public.waitlist add constraint waitlist_model_valid

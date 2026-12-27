@@ -59,11 +59,11 @@
     renderPrice();
   }
 
-  /* ---------------- 价格：CR450AF 1299，-J +500，(S) +200，预订 9 折 ---------------- */
+  /* ---------------- 价格：CR450AF 1299，-J +500，(S) +200，预订七五折 ---------------- */
   var BASE_PRICE = 1299;
   var J_SURCHARGE = 500;
   var S_SURCHARGE = 200;
-  var PREORDER_RATE = 0.9;
+  var PREORDER_RATE = 0.75;
 
   function modelOriginalPrice(model) {
     return BASE_PRICE

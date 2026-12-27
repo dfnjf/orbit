@@ -85,7 +85,7 @@ window.SITE_CONFIG = {
 
 测试清单：
 
-- [ ] 选择预定型号并输入自己的邮箱，点「立即预订」→ 提示预订成功
+- [ ] 选择预订型号并输入自己的邮箱，点「立即预订」→ 提示预订成功
 - [ ] 打开 Supabase **Table Editor → waitlist** → 能看到刚提交的邮箱、型号和 `created_at`
 - [ ] 同一个邮箱再提交一次 → 提示「这个邮箱已经预订过了」
 - [ ] 刷新页面 → 出现「已有 N 人预订」
@@ -115,7 +115,7 @@ git push -u origin main
 
 登录 Supabase 控制台 → **Table Editor → waitlist**：
 
-- 表格按时间倒序查看全部预订邮箱，`model` 列即访客选择的预定型号；
+- 表格按时间倒序查看全部预订邮箱，`model` 列即访客选择的预订型号；
 - 右上角可 **Export → CSV** 导出；
 - 或者在 **SQL Editor** 里执行：
 
@@ -139,7 +139,7 @@ order by created_at desc;
 | 主题色               | `assets/css/style.css` 顶部 `:root` 的 `--accent`、`--accent-2`（以及几处 `rgba(167,139,250,…)` 的光晕/描边色，可一并替换）           |
 | 浏览器标签图标           | `index.html` `<head>` 里的 `rel="icon"`（现在是内联 SVG）                                                                |
 | 收集字段（比如加「公司名」）    | 在 `supabase/schema.sql` 给表加列并 `grant insert (...)`，再在 `index.html` 表单和 `app.js` 的 `submitEmail` 里加上             |
-| 预定型号选项           | `index.html` 里 `<select id="model">` 的 `<option>`（显示值与提交值都在这里）；增删型号时同步修改 `supabase/schema.sql` 的 `waitlist_model_valid` 约束，并在 Supabase 里重新执行那两条 `alter table` |
+| 预订型号选项           | `index.html` 里 `<select id="model">` 的 `<option>`（显示值与提交值都在这里）；增删型号时同步修改 `supabase/schema.sql` 的 `waitlist_model_valid` 约束，并在 Supabase 里重新执行那两条 `alter table` |
 
 ---
 

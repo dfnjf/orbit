@@ -110,6 +110,8 @@ a { color: inherit; }
 
 .brand-mark { color: var(--accent); flex: none; }
 
+.brand-name { white-space: pre-line; line-height: 1.15; }
+
 .nav-actions {
   display: flex;
   align-items: center;

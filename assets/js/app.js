@@ -56,6 +56,48 @@
 
     renderMessage();
     renderCount();
+    renderPrice();
+  }
+
+  /* ---------------- 价格：CR450AF 1299，-J +500，(S) +200，预订 9 折 ---------------- */
+  var BASE_PRICE = 1299;
+  var J_SURCHARGE = 500;
+  var S_SURCHARGE = 200;
+  var PREORDER_RATE = 0.9;
+
+  function modelOriginalPrice(model) {
+    return BASE_PRICE
+      + (model.indexOf('-J') !== -1 ? J_SURCHARGE : 0)
+      + (model.indexOf('(S)') !== -1 ? S_SURCHARGE : 0);
+  }
+
+  function formatPrice(amount) {
+    return '¥' + Number(amount.toFixed(2)).toString();
+  }
+
+  // 在型号选项后标出预订价（中英文通用，只显示数字）
+  function renderModelOptions() {
+    $$('#model option[value]').forEach(function (opt) {
+      opt.textContent = opt.value + ' · ' + formatPrice(modelOriginalPrice(opt.value) * PREORDER_RATE);
+    });
+  }
+
+  function renderPrice() {
+    var sel = $('#model');
+    var line = $('#priceLine');
+    var orig = $('#priceOriginal');
+    var pre = $('#pricePreorder');
+    if (!sel || !line || !orig || !pre) return;
+    var model = sel.value;
+    if (!model) {
+      line.hidden = true;
+      return;
+    }
+    var original = modelOriginalPrice(model);
+    var preorder = original * PREORDER_RATE;
+    orig.textContent = t('form.priceOriginal').replace('{price}', formatPrice(original));
+    pre.textContent = t('form.pricePreorder').replace('{price}', formatPrice(preorder));
+    line.hidden = false;
   }
 
   /* ---------------- 状态提示 ---------------- */
@@ -202,6 +244,7 @@
       if (result === 'ok') {
         setMessage('form.success', 'ok');
         form.reset();
+        renderPrice();
         refreshCount();
       } else {
         setMessage('form.duplicate', 'info');
@@ -223,6 +266,8 @@
       $$('#githubLink, #githubLink2').forEach(function (a) { a.href = cfg.githubUrl; });
     }
 
+    renderModelOptions();
+
     applyLang(lang);
 
     var toggle = $('#langToggle');
@@ -234,6 +279,9 @@
 
     var form = $('#waitlistForm');
     if (form) form.addEventListener('submit', onSubmit);
+
+    var modelSel = $('#model');
+    if (modelSel) modelSel.addEventListener('change', renderPrice);
 
     if (isConfigured()) {
       refreshCount();

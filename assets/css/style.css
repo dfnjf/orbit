@@ -257,6 +257,27 @@ a { color: inherit; }
   pointer-events: none;
 }
 
+.price-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 10px 0 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.price-original {
+  color: var(--text-3);
+  text-decoration: line-through;
+}
+
+.price-preorder {
+  color: var(--accent-2);
+  font-weight: 600;
+}
+
 .field input[type="email"] {
   flex: 1;
   min-width: 0;

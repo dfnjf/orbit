@@ -4,13 +4,13 @@
 // ============================================================
 window.SITE_I18N = {
   zh: {
-    'meta.title': 'CR450AF/-J N比例模型 — 开放预订',
-    'meta.description': 'CR450AF/-J N比例模型开放预订，选择型号并留下邮箱，提前预订享 9 折。',
+    'meta.title': 'CR450AF/CR450AF-J N比例模型 — 开放预订',
+    'meta.description': 'CR450AF/CR450AF-J N比例模型开放预订，选择型号并留下邮箱，提前预订享 9 折。',
     'brand.name': 'CR450AF/-J\nN比例模型',
     'nav.github': 'GitHub',
 
     'hero.badge': '即将发布 · 开放预订',
-    'hero.title1': 'CR450AF/-J',
+    'hero.title1': 'CR450AF/CR450AF-J',
     'hero.title2': 'N比例模型',
 
     'form.modelLabel': '预定型号',
@@ -39,13 +39,13 @@ window.SITE_I18N = {
   },
 
   en: {
-    'meta.title': 'CR450AF/-J N Scale Model — Pre-order',
-    'meta.description': 'Pre-order the CR450AF/-J N scale model. Choose your variant and leave your email for 10% off.',
+    'meta.title': 'CR450AF/CR450AF-J N Scale Model — Pre-order',
+    'meta.description': 'Pre-order the CR450AF/CR450AF-J N scale model. Choose your variant and leave your email for 10% off.',
     'brand.name': 'CR450AF/-J\nN Scale Model',
     'nav.github': 'GitHub',
 
     'hero.badge': 'Launching soon · Waitlist open',
-    'hero.title1': 'CR450AF/-J',
+    'hero.title1': 'CR450AF/CR450AF-J',
     'hero.title2': 'N Scale Model',
 
     'form.modelLabel': 'Model',

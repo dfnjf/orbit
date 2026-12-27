@@ -4,15 +4,14 @@
 // ============================================================
 window.SITE_I18N = {
   zh: {
-    'meta.title': 'Orbit — 即将发布，开放预订',
-    'meta.description': 'Orbit 正在内测。留下邮箱，发布当天第一时间通知你，并锁定早鸟价。',
+    'meta.title': 'CR450AF/-J N比例模型 — 开放预订',
+    'meta.description': 'CR450AF/-J N比例模型开放预订，选择型号并留下邮箱，提前预订享 9 折。',
     'brand.name': 'Orbit',
     'nav.github': 'GitHub',
 
     'hero.badge': '即将发布 · 开放预订',
-    'hero.title1': '把想法、任务和文档，',
-    'hero.title2': '收进同一个工作台',
-    'hero.sub': 'Orbit 正在内测。留下邮箱，发布当天第一时间通知你，并为你锁定早鸟价。',
+    'hero.title1': 'CR450AF/-J',
+    'hero.title2': 'N比例模型',
 
     'form.modelLabel': '预定型号',
     'form.modelPlaceholder': '请选择预定型号',
@@ -41,15 +40,14 @@ window.SITE_I18N = {
   },
 
   en: {
-    'meta.title': 'Orbit — Launching soon. Waitlist open.',
-    'meta.description': 'Orbit is in private beta. Leave your email to be the first to know on launch day and lock in early-bird pricing.',
+    'meta.title': 'CR450AF/-J N Scale Model — Pre-order',
+    'meta.description': 'Pre-order the CR450AF/-J N scale model. Choose your variant and leave your email for 10% off.',
     'brand.name': 'Orbit',
     'nav.github': 'GitHub',
 
     'hero.badge': 'Launching soon · Waitlist open',
-    'hero.title1': 'Ideas, tasks, and docs.',
-    'hero.title2': 'One calm workspace.',
-    'hero.sub': 'Orbit is in private beta. Leave your email and be the first to know on launch day — early-bird pricing included.',
+    'hero.title1': 'CR450AF/-J',
+    'hero.title2': 'N Scale Model',
 
     'form.modelLabel': 'Model',
     'form.modelPlaceholder': 'Select a model',
